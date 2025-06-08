@@ -19,18 +19,18 @@ console_handler = logging.StreamHandler()
 console_handler.setLevel(logging.INFO)
 console_handler.setFormatter(formatter)
 
-# File Handler
+#File Handler
 log_file_path = os.path.join("website", "recommender", "recommender.log")
 file_handler = logging.FileHandler('app.log')
 file_handler.setLevel(logging.INFO)
 file_handler.setFormatter(formatter)
 
-# Add Handlers (only once)
+# Ajout Handlers 
 if not logger.hasHandlers():
     logger.addHandler(console_handler)
     logger.addHandler(file_handler)
 
-# ---------------- Load Data, lazy loading for SBERT embeddings and FAISS index----------------
+# ---------------- recharge de donnees, lazy loading pour SBERT embeddings et indice FAISS ----------------
 model_SBERT = SentenceTransformer('all-MiniLM-L6-v2')
 
 recipes_data = joblib.load("website/recommender/recipes_data.pkl")
@@ -83,7 +83,7 @@ def find_best_recipe(query_text, top_n=10):
         return []
 
     try:
-                # Encode and normalize query
+                # Encodage et normalization query
         query_embedding = model_SBERT.encode([query_text], convert_to_tensor=False)
         faiss.normalize_L2(query_embedding)
 
@@ -96,7 +96,7 @@ def find_best_recipe(query_text, top_n=10):
         ids = ids.flatten()
         distances = distances.flatten()
 
-        # Get corresponding RecipeIds
+        #Get corresponding RecipeIds
         recipe_ids_raw = recipes_data.iloc[ids]["RecipeId"].tolist()
         recipe_ids_raw = [int(rid) for rid in recipe_ids_raw]
         logger.info(f"Retrieved recipe_ids from FAISS: {recipe_ids_raw}")

@@ -13,12 +13,12 @@ def login():
         email = request.form.get('email')
         password = request.form.get('password')
 
-        user = mongo.db.users.find_one({"email": email})  # Fetch user from MongoDB
+        user = mongo.db.users.find_one({"email": email})  # recherche user dans MongoDB
 
         if user:
-            if check_password_hash(user["password"], password):  # Verify hashed password
-                user_obj = User(user)  # Pass the entire user document, not just `_id`
-                login_user(user_obj, remember=True)  # Log in the user
+            if check_password_hash(user["password"], password):  # Verification hash du mot de passe 
+                user_obj = User(user)  # trouver le document entier
+                login_user(user_obj, remember=True)  # Login de l4utilisateur
                 flash("Login successful!", category='success')
                 return redirect(url_for("views.home"))
             else:
@@ -31,7 +31,7 @@ def login():
 
 
 @auth.route('/logout')
-@login_required  # Ensure only logged-in users can log out
+@login_required  
 def logout():
     logout_user()  # Clears the user session
     flash("You have been logged out.", category='success')

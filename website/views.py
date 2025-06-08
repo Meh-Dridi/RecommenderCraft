@@ -4,7 +4,7 @@ from .recommender import find_best_recipe
 
 views = Blueprint('views', __name__)
 
-#defining the views for the website
+#definition des views pour le site
 @views.route('/')
 @login_required
 def home():

@@ -1,3 +1,101 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
-{% block header %}Welcome to My HomePage{% endblock %}
+{% block header %}Welcome to RecommenderCraft{% endblock %}
+
+{% block content %}
+<div id="recipeCarousel" class="carousel slide mb-4 d-flex justify-content-center" data-bs-ride="carousel" data-bs-interval="3000">
+  <div class="carousel-inner rounded shadow" style="max-width: 600px;">
+    <div class="carousel-item active">
+      <img src="{{ url_for('static', filename='images/image1.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 1">
+      <p class="mt-2">A variety of desserts </p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image2.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 2">
+      <p class="mt-2">Thai curry</p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image3.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 3">
+      <p class="mt-2">Vegetable-based comfort food</p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image4.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 4">
+      <p class="mt-2">Colorful fruit and vegetable salads</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image5.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 5">
+      <p class="mt-2">Seafood pasta with shrimp and mushrooms</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image6.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 6">
+      <p class="mt-2">Chocolate chip cookies fresh from the oven</p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image7.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 7">
+      <p class="mt-2">Golden and cheesy potatoes au gratin</p>
+    </div>  
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image8.avif') }}" class="d-block w-100 carousel-image" alt="Dish 8">
+      <p class="mt-2">BBQ chicken with dipping sauce</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image9.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 9">
+      <p class="mt-2">Classic meatloaf with sauce</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image10.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 10">
+      <p class="mt-2">Japanese curry with rice</p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image11.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 11">
+      <p class="mt-2">Golden baked apple pie with lattice crust</p>
+    </div>      
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image12.avif') }}" class="d-block w-100 carousel-image" alt="Dish 12">
+      <p class="mt-2">Desserts and more</p>
+    </div>  
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image13.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 13">
+      <p class="mt-2">Golden caramel cake with smooth frosting</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image14.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 14">
+      <p class="mt-2">Various soups and more</p>
+    </div>
+        <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image15.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 15">
+      <p class="mt-2">Cheesy recipes and more</p>
+    </div>
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image16.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 16">
+      <p class="mt-2">Chewy chocolate chip cookies fresh from the oven</p>
+    </div>      
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image17.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 17">
+      <p class="mt-2">Slow-cooked BBQ ribs with glaze</p>
+    </div>  
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image18.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 18">
+      <p class="mt-2">Chiken based plates and more</p>
+    </div>  
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image19.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 19">
+      <p class="mt-2">Hot and sour shrimp soup with chili oil</p>
+    </div>  
+    <div class="carousel-item">
+      <img src="{{ url_for('static', filename='images/image20.jpg') }}" class="d-block w-100 carousel-image" alt="Dish 20">
+      <p class="mt-2">Garlic butter shrimp served in a skillet</p>
+    </div>  
+    <!-- all images are taken manually from https://unsplash.com/  -->
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#recipeCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#recipeCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<p class="text-center">Explore our best-rated recipes or get personalized recommendations.</p>
+{% endblock %}
