@@ -1,3 +1,3 @@
 #!/bin/bash
 
-gunicorn main:app --bind=0.0.0.0 --timeout 600
+gunicorn app:app --bind=0.0.0.0 --timeout 600
