@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Recipe Recommendations{% endblock %}
+{% block header %}Find Your Perfect Recipe{% endblock %}
+
+{% block content %}
+<div class="container fade-in">
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-8">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h3 class="card-title text-center mb-4">What are you craving today?</h3>
+          <form method="POST" class="mb-3">
+            <div class="mb-4">
+              <label for="query" class="form-label">Describe your ideal recipe:</label>
+              <textarea name="query" id="query" class="form-control" placeholder="I want a quick vegetarian dinner recipe..." rows="4" required>{% if query %}{{ query }}{% endif %}</textarea>
+              <div class="form-text">Try describing ingredients, cuisine type, or occasion</div>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">Find Recipes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if recommendations %}
+    <div class="recommendations-container">
+      <h2 class="text-center mb-4 recommendation-header">Your Personalized Recommendations</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for rec in recommendations %}
+        <div class="col">
+          <div class="card h-100 slide-in delay-{{ loop.index0 }}">
+            <div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h5 class="card-title">{{ rec.Recipe_Name }}</h5>
+                <span class="badge bg-primary rounded-pill">{{ "%.0f"|format(rec.Similarity_Score * 100) }}% Match</span>
+              </div>
+              <p class="card-text"><em>{{ rec.Description }}</em></p>
+              <div class="recipe-details mt-3">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <div class="p-2 border rounded bg-light">
+                      <small class="d-block text-muted">Author</small>
+                      <strong>{{ rec.AuthorName }}</strong>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-2 border rounded bg-light">
+                      <small class="d-block text-muted">Category</small>
+                      <strong>Cluster {{ rec.Cluster }}</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+               <div class="mt-3 text-end">
+                  <button onclick="saveRecipe('{{ rec.RecipeId }}', this)" class="btn btn-sm btn-outline-primary">Save Recipe</button>
+               </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% elif request.method == "POST" %}
+    <div class="alert alert-warning shadow-sm" role="alert">
+      <div class="d-flex">
+        <div class="me-3">
+          <i class="bi bi-exclamation-triangle-fill fs-3"></i>
+        </div>
+        <div>
+          <h4 class="alert-heading">No matches found</h4>
+          <p>We couldn't find any recipes matching your query. Try using different keywords or be more specific about ingredients or cuisine type.</p>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="row mt-5">
+      <div class="col-md-12 text-center">
+        <h3 class="mb-4">Popular Search Ideas</h3>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <button class="btn btn-outline-secondary" onclick="document.getElementById('query').value='Quick and easy pasta recipes'">Quick Pasta</button>
+          <button class="btn btn-outline-secondary" onclick="document.getElementById('query').value='Healthy vegetarian dinner ideas'">Vegetarian Dinner</button>
+          <button class="btn btn-outline-secondary" onclick="document.getElementById('query').value='Chocolate dessert for special occasion'">Chocolate Dessert</button>
+          <button class="btn btn-outline-secondary" onclick="document.getElementById('query').value='Spicy Asian stir fry recipe'">Spicy Stir Fry</button>
+          <button class="btn btn-outline-secondary" onclick="document.getElementById('query').value='Mediterranean diet lunch ideas'">Mediterranean Lunch</button>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>
+<script>
+async function saveRecipe(recipeId, buttonElement) {
+  try {
+    const response = await fetch(`/save-recipe/${recipeId}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+    
+    if (response.ok) {
+      buttonElement.textContent = "Saved ✓";
+      buttonElement.classList.remove("btn-outline-primary");
+      buttonElement.classList.add("btn-success");
+      buttonElement.disabled = true;
+    } else {
+      alert("Could not save recipe.");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+  }
+}
+</script>
+{% endblock %}

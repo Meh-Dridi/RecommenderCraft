@@ -1,0 +1,20 @@
+# Python Virtual Environments
+flaskenv/
+venv/
+env/
+ENV/
+
+# Python Cache & Compiled Files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local Logs & Databases
+*.log
+app.log
+website/recommender/recommender.log
+
+# Operating System Files
+.DS_Store
+Thumbs.db
